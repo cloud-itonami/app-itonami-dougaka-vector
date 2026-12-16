@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishVideo {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assembledAt: {
-      displayName: 'AssembledAt';
+    bitrateKbps: {
+      displayName: 'BitrateKbps';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    durationSeconds: {
-      displayName: 'DurationSeconds';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,11 +53,11 @@ export namespace publishVideo {
       nullable: false;
       type: 'string';
     };
-    hasNarration: {
-      displayName: 'HasNarration';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     outputPath: {
       displayName: 'OutputPath';
@@ -65,10 +65,22 @@ export namespace publishVideo {
       nullable: false;
       type: 'string';
     };
+    publishedAt: {
+      displayName: 'PublishedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     resolutionHeight: {
       displayName: 'ResolutionHeight';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     resolutionWidth: {
@@ -92,14 +104,14 @@ export namespace publishVideo {
   };
 
   /**
-   * Publish the assembled video artifact to the target distribution channel (e.g. YouTube via youtube.cljk).
+   * Publishes the assembled video to the target distribution channel (e.g. YouTube).
    */
   export interface Params {
-    readonly assembledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly bitrateKbps?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly durationSeconds: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,11 +121,15 @@ export namespace publishVideo {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasNarration?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly outputPath: ActionParam.PrimitiveType<'string'>;
 
-    readonly resolutionHeight?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolutionHeight: ActionParam.PrimitiveType<'integer'>;
 
     readonly resolutionWidth: ActionParam.PrimitiveType<'integer'>;
 
@@ -125,7 +141,7 @@ export namespace publishVideo {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publish the assembled video artifact to the target distribution channel (e.g. YouTube via youtube.cljk).
+     * Publishes the assembled video to the target distribution channel (e.g. YouTube).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishVideo.Params,
@@ -140,22 +156,24 @@ export namespace publishVideo {
 }
 
 /**
- * Publish the assembled video artifact to the target distribution channel (e.g. YouTube via youtube.cljk).
+ * Publishes the assembled video to the target distribution channel (e.g. YouTube).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [assembledAt]
+ * @param {ActionParam.PrimitiveType<"double">} [bitrateKbps]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} durationSeconds
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasNarration]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} outputPath
- * @param {ActionParam.PrimitiveType<"integer">} [resolutionHeight]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} resolutionHeight
  * @param {ActionParam.PrimitiveType<"integer">} resolutionWidth
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace publishVideo {
 export interface publishVideo extends ActionDefinition<publishVideo.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishVideo';
-    description: 'Publish the assembled video artifact to the target distribution channel (e.g. YouTube via youtube.cljk).';
+    description: 'Publishes the assembled video to the target distribution channel (e.g. YouTube).';
     displayName: 'Publish Video';
     modifiedEntities: {
       VideoAssembly: {

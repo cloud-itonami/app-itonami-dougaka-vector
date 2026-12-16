@@ -17,43 +17,45 @@ import type {
 
 export namespace VideoAssembly {
   export type PropertyKeys =
-    | 'assembledAt'
+    | 'bitrateKbps'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasNarration'
+    | 'ontologyVerificationState'
     | 'outputPath'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'resolutionHeight'
     | 'resolutionWidth'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceFrame: $SingleLinkAccessor<SvgFrame>;
+    readonly svgFrames: SvgFrame.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssembledAt'
+     *   display name: 'BitrateKbps'
      */
-    readonly assembledAt: $PropType['timestamp'] | undefined;
+    readonly bitrateKbps: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DurationSeconds'
-     */
-    readonly durationSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +83,27 @@ export namespace VideoAssembly {
     /**
      *   property status: active
      *
-     *   display name: 'HasNarration'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasNarration: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OutputPath'
      */
     readonly outputPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface VideoAssembly extends $ObjectTypeDefinition {
     strictProps: VideoAssembly.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VideoAssembly';
-    description: 'Final MP4 video artifact assembled from PNG frames and audio tracks via the ffmpeg assembler pipeline.';
+    description: 'Final assembled video artifact combining rasterized frames and audio cues into a publishable MP4 output.';
     displayName: 'Video Assembly';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface VideoAssembly extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceFrame: $ObjectMetadata.Link<SvgFrame, false>;
+      svgFrames: $ObjectMetadata.Link<SvgFrame, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,21 +182,21 @@ export interface VideoAssembly extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssembledAt'
+       *   display name: 'BitrateKbps'
        */
-      assembledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      bitrateKbps: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DurationSeconds'
-       */
-      durationSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +224,27 @@ export interface VideoAssembly extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasNarration'
+       *   display name: 'OntologyVerificationState'
        */
-      hasNarration: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OutputPath'
        */
       outputPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

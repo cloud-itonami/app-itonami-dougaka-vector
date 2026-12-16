@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-storyboard": {
       "apiName": "approve-storyboard",
-      "description": "Mark a storyboard as human-reviewed and approved, enabling downstream scene graph generation.",
+      "description": "Marks a storyboard as human-reviewed and approved for downstream rendering.",
       "displayName": "Approve Storyboard",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,13 +118,31 @@
           "required": false,
           "typeClasses": []
         },
-        "localeMap": {
+        "locale": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LocaleMap",
+          "displayName": "Locale",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sceneCount": {
@@ -160,7 +187,7 @@
     },
     "assemble-video": {
       "apiName": "assemble-video",
-      "description": "Invoke the ffmpeg assembler (ai-gftd-dougaka) to mux PNG frames and audio cues into a final MP4 artifact.",
+      "description": "Combines rasterized frames and audio cues into a final MP4 via ffmpeg assembly.",
       "displayName": "Assemble Video",
       "operations": [
         {
@@ -169,12 +196,21 @@
         }
       ],
       "parameters": {
-        "assembledAt": {
+        "bitrateKbps": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AssembledAt",
+          "displayName": "BitrateKbps",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -184,15 +220,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "durationSeconds": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DurationSeconds",
           "required": true,
           "typeClasses": []
         },
@@ -276,12 +303,12 @@
             }
           }
         },
-        "hasNarration": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "HasNarration",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -294,13 +321,31 @@
           "required": true,
           "typeClasses": []
         },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "resolutionHeight": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "ResolutionHeight",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "resolutionWidth": {
@@ -336,7 +381,7 @@
     },
     "generate-storyboard": {
       "apiName": "generate-storyboard",
-      "description": "Invoke the LLM (murakumo text) to produce a new storyboard EDN artifact from a given topic and locale configuration.",
+      "description": "Invokes the LLM (murakumo text) to produce a storyboard EDN from a given topic and locale.",
       "displayName": "Generate Storyboard",
       "operations": [
         {
@@ -345,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,13 +497,31 @@
           "required": false,
           "typeClasses": []
         },
-        "localeMap": {
+        "locale": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LocaleMap",
+          "displayName": "Locale",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sceneCount": {
@@ -494,7 +566,7 @@
     },
     "publish-video": {
       "apiName": "publish-video",
-      "description": "Publish the assembled video artifact to the target distribution channel (e.g. YouTube via youtube.cljk).",
+      "description": "Publishes the assembled video to the target distribution channel (e.g. YouTube).",
       "displayName": "Publish Video",
       "operations": [
         {
@@ -503,12 +575,21 @@
         }
       ],
       "parameters": {
-        "assembledAt": {
+        "bitrateKbps": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AssembledAt",
+          "displayName": "BitrateKbps",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -518,15 +599,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "durationSeconds": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DurationSeconds",
           "required": true,
           "typeClasses": []
         },
@@ -610,12 +682,12 @@
             }
           }
         },
-        "hasNarration": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "HasNarration",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -628,13 +700,31 @@
           "required": true,
           "typeClasses": []
         },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "resolutionHeight": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "ResolutionHeight",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "resolutionWidth": {
@@ -670,7 +760,7 @@
     },
     "rasterize-svg-frames": {
       "apiName": "rasterize-svg-frames",
-      "description": "Convert SVG frame content to PNG raster images using resvg for downstream video assembly.",
+      "description": "Converts SVG frame content to PNG using resvg with configurable color quantization.",
       "displayName": "Rasterize SVG Frames",
       "operations": [
         {
@@ -679,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,21 +876,39 @@
             }
           }
         },
-        "heightPx": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "quantizationLevel": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "HeightPx",
+          "displayName": "QuantizationLevel",
           "required": false,
           "typeClasses": []
         },
-        "renderedAt": {
+        "rasterized": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "RenderedAt",
+          "displayName": "Rasterized",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -821,15 +938,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "widthPx": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WidthPx",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.rasterize-svg-frames",
@@ -837,7 +945,7 @@
     },
     "render-scene-graph": {
       "apiName": "render-scene-graph",
-      "description": "Compute a deterministic scene graph from an approved storyboard using the specified render locale.",
+      "description": "Compiles an approved storyboard into a deterministic scene graph with frame timing and transitions.",
       "displayName": "Render Scene Graph",
       "operations": [
         {
@@ -846,6 +954,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -909,15 +1026,6 @@
           "required": true,
           "typeClasses": []
         },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -953,30 +1061,39 @@
             }
           }
         },
-        "isDeterministic": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsDeterministic",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "renderLocale": {
+        "renderSeed": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "RenderLocale",
+          "displayName": "RenderSeed",
           "required": true,
           "typeClasses": []
         },
-        "sourceStoryboardId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceStoryboardId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalDurationMs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalDurationMs",
           "required": true,
           "typeClasses": []
         },
@@ -1005,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-dougaka-vector under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AudioCue": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,12 +1233,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceStoryboard",
+          "apiName": "sceneGraph",
           "cardinality": "ONE",
-          "displayName": "sourceStoryboard",
+          "displayName": "sceneGraph",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Storyboard.storyboard-defines-audio-cue.AudioCue",
-          "objectTypeApiName": "Storyboard",
+          "linkTypeRid": "ri.SceneGraph.scene-graph-contains-audio-cue.AudioCue",
+          "objectTypeApiName": "SceneGraph",
           "status": "ACTIVE"
         }
       ],
@@ -1137,7 +1246,7 @@
         "aliases": [],
         "apiName": "AudioCue",
         "datasources": [],
-        "description": "Audio cue artifact containing SFX or BGM references derived from storyboard timing, used for audio mixing during assembly.",
+        "description": "Audio event cue (SFX or BGM) linked to a specific point in the timeline, generated from the storyboard's cue specifications.",
         "displayName": "Audio Cue",
         "icon": {
           "color": "#2D72D2",
@@ -1147,12 +1256,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assetRef": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetRef",
-            "rid": "ri.AudioCue.assetRef",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AudioCue.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1243,24 +1352,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceSystem": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceSystem",
-            "rid": "ri.AudioCue.sourceSystem",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AudioCue.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startFrameIndex": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AudioCue.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "source": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Source",
+            "rid": "ri.AudioCue.source",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startMs": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "StartFrameIndex",
-            "rid": "ri.AudioCue.startFrameIndex",
+            "displayName": "StartMs",
+            "rid": "ri.AudioCue.startMs",
             "status": {
               "type": "active"
             },
@@ -1301,7 +1434,7 @@
     "SceneGraph": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1310,11 +1443,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceStoryboard",
+          "apiName": "storyboard",
           "cardinality": "ONE",
-          "displayName": "sourceStoryboard",
+          "displayName": "storyboard",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Storyboard.storyboard-contains-scene.SceneGraph",
+          "linkTypeRid": "ri.Storyboard.storyboard-contains-scene-graph.SceneGraph",
           "objectTypeApiName": "Storyboard",
           "status": "ACTIVE"
         },
@@ -1322,8 +1455,25 @@
           "apiName": "svgFrames",
           "cardinality": "MANY",
           "displayName": "svgFrames",
-          "linkTypeRid": "ri.SceneGraph.scene-graph-renders-frame.SvgFrame",
+          "linkTypeRid": "ri.SceneGraph.scene-graph-contains-svg-frame.SvgFrame",
           "objectTypeApiName": "SvgFrame",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "audioCues",
+          "cardinality": "MANY",
+          "displayName": "audioCues",
+          "linkTypeRid": "ri.SceneGraph.scene-graph-contains-audio-cue.AudioCue",
+          "objectTypeApiName": "AudioCue",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "themeToken",
+          "cardinality": "ONE",
+          "displayName": "themeToken",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ThemeToken.theme-token-applied-to-scene-graph.SceneGraph",
+          "objectTypeApiName": "ThemeToken",
           "status": "ACTIVE"
         }
       ],
@@ -1331,7 +1481,7 @@
         "aliases": [],
         "apiName": "SceneGraph",
         "datasources": [],
-        "description": "Deterministic scenegraph representation derived from a storyboard, containing pure-function scene definitions for SVG rendering.",
+        "description": "Deterministic scene-graph representation derived from a storyboard, containing all visual elements, transitions, and timing information.",
         "displayName": "Scene Graph",
         "icon": {
           "color": "#2D72D2",
@@ -1341,6 +1491,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SceneGraph.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1401,18 +1563,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.SceneGraph.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1425,36 +1575,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeterministic": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDeterministic",
-            "rid": "ri.SceneGraph.isDeterministic",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SceneGraph.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renderLocale": {
+          "renderSeed": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "RenderLocale",
-            "rid": "ri.SceneGraph.renderLocale",
+            "displayName": "RenderSeed",
+            "rid": "ri.SceneGraph.renderSeed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceStoryboardId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceStoryboardId",
-            "rid": "ri.SceneGraph.sourceStoryboardId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SceneGraph.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalDurationMs": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalDurationMs",
+            "rid": "ri.SceneGraph.totalDurationMs",
             "status": {
               "type": "active"
             },
@@ -1495,7 +1657,7 @@
     "Storyboard": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1507,16 +1669,26 @@
           "apiName": "sceneGraphs",
           "cardinality": "MANY",
           "displayName": "sceneGraphs",
-          "linkTypeRid": "ri.Storyboard.storyboard-contains-scene.SceneGraph",
+          "linkTypeRid": "ri.Storyboard.storyboard-contains-scene-graph.SceneGraph",
           "objectTypeApiName": "SceneGraph",
           "status": "ACTIVE"
         },
         {
-          "apiName": "audioCues",
-          "cardinality": "MANY",
-          "displayName": "audioCues",
-          "linkTypeRid": "ri.Storyboard.storyboard-defines-audio-cue.AudioCue",
-          "objectTypeApiName": "AudioCue",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dougaka-vector-animation-to-repository-anchor.Storyboard",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dougaka-vector-animation-to-canonical-parent.Storyboard",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1524,7 +1696,7 @@
         "aliases": [],
         "apiName": "Storyboard",
         "datasources": [],
-        "description": "EDN-structured storyboard artifact produced by LLM generation, containing scene descriptions, copy-ids, and timing cues for the vector animation pipeline.",
+        "description": "LLM-generated EDN storyboard describing the narrative structure, scene sequence, and copy-id references for a vector-animation video.",
         "displayName": "Storyboard",
         "icon": {
           "color": "#2D72D2",
@@ -1534,6 +1706,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Storyboard.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1606,12 +1790,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "localeMap": {
+          "locale": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LocaleMap",
-            "rid": "ri.Storyboard.localeMap",
+            "displayName": "Locale",
+            "rid": "ri.Storyboard.locale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Storyboard.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Storyboard.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1676,7 +1884,7 @@
     "SvgFrame": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1685,29 +1893,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceSceneGraph",
+          "apiName": "sceneGraph",
           "cardinality": "ONE",
-          "displayName": "sourceSceneGraph",
+          "displayName": "sceneGraph",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SceneGraph.scene-graph-renders-frame.SvgFrame",
+          "linkTypeRid": "ri.SceneGraph.scene-graph-contains-svg-frame.SvgFrame",
           "objectTypeApiName": "SceneGraph",
           "status": "ACTIVE"
         },
         {
-          "apiName": "videoAssemblies",
-          "cardinality": "MANY",
-          "displayName": "videoAssemblies",
-          "linkTypeRid": "ri.SvgFrame.frame-feeds-assembly.VideoAssembly",
-          "objectTypeApiName": "VideoAssembly",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "appliedThemeToken",
+          "apiName": "videoAssembly",
           "cardinality": "ONE",
-          "displayName": "appliedThemeToken",
+          "displayName": "videoAssembly",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ThemeToken.theme-token-styles-frame.SvgFrame",
-          "objectTypeApiName": "ThemeToken",
+          "linkTypeRid": "ri.VideoAssembly.video-assembly-contains-svg-frame.SvgFrame",
+          "objectTypeApiName": "VideoAssembly",
           "status": "ACTIVE"
         }
       ],
@@ -1715,7 +1915,7 @@
         "aliases": [],
         "apiName": "SvgFrame",
         "datasources": [],
-        "description": "Individual SVG frame artifact produced by the scene graph renderer, ready for rasterization to PNG.",
+        "description": "Individual vector frame produced by the deterministic SVG renderer, ready for rasterization to PNG.",
         "displayName": "SVG Frame",
         "icon": {
           "color": "#2D72D2",
@@ -1725,6 +1925,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SvgFrame.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1797,24 +2009,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "heightPx": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "HeightPx",
-            "rid": "ri.SvgFrame.heightPx",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SvgFrame.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renderedAt": {
+          "quantizationLevel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "RenderedAt",
-            "rid": "ri.SvgFrame.renderedAt",
+            "displayName": "QuantizationLevel",
+            "rid": "ri.SvgFrame.quantizationLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rasterized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Rasterized",
+            "rid": "ri.SvgFrame.rasterized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SvgFrame.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1856,18 +2092,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "widthPx": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WidthPx",
-            "rid": "ri.SvgFrame.widthPx",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SvgFrame",
@@ -1879,7 +2103,7 @@
     "ThemeToken": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1888,11 +2112,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "styledFrames",
+          "apiName": "sceneGraphs",
           "cardinality": "MANY",
-          "displayName": "styledFrames",
-          "linkTypeRid": "ri.ThemeToken.theme-token-styles-frame.SvgFrame",
-          "objectTypeApiName": "SvgFrame",
+          "displayName": "sceneGraphs",
+          "linkTypeRid": "ri.ThemeToken.theme-token-applied-to-scene-graph.SceneGraph",
+          "objectTypeApiName": "SceneGraph",
           "status": "ACTIVE"
         }
       ],
@@ -1900,8 +2124,8 @@
         "aliases": [],
         "apiName": "ThemeToken",
         "datasources": [],
-        "description": "Design token artifact from theme.cljc defining visual identity (colors, typography, spacing) without raw hex values in templates.",
-        "displayName": "Theme Design Token",
+        "description": "Design token defining the visual identity (colors, fonts, spacing) used across all frames, ensuring character-independent theming.",
+        "displayName": "Theme Token",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1910,6 +2134,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ThemeToken.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1970,6 +2206,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "hexValue": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HexValue",
+            "rid": "ri.ThemeToken.hexValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isActive": {
             "dataType": {
               "type": "boolean"
@@ -1982,24 +2230,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolvedValue": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResolvedValue",
-            "rid": "ri.ThemeToken.resolvedValue",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ThemeToken.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tokenCategory": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TokenCategory",
-            "rid": "ri.ThemeToken.tokenCategory",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ThemeToken.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2052,7 +2300,7 @@
     "VideoAssembly": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2061,11 +2309,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceFrame",
-          "cardinality": "ONE",
-          "displayName": "sourceFrame",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SvgFrame.frame-feeds-assembly.VideoAssembly",
+          "apiName": "svgFrames",
+          "cardinality": "MANY",
+          "displayName": "svgFrames",
+          "linkTypeRid": "ri.VideoAssembly.video-assembly-contains-svg-frame.SvgFrame",
           "objectTypeApiName": "SvgFrame",
           "status": "ACTIVE"
         }
@@ -2074,7 +2321,7 @@
         "aliases": [],
         "apiName": "VideoAssembly",
         "datasources": [],
-        "description": "Final MP4 video artifact assembled from PNG frames and audio tracks via the ffmpeg assembler pipeline.",
+        "description": "Final assembled video artifact combining rasterized frames and audio cues into a publishable MP4 output.",
         "displayName": "Video Assembly",
         "icon": {
           "color": "#2D72D2",
@@ -2084,12 +2331,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assembledAt": {
+          "bitrateKbps": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "AssembledAt",
-            "rid": "ri.VideoAssembly.assembledAt",
+            "displayName": "BitrateKbps",
+            "rid": "ri.VideoAssembly.bitrateKbps",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VideoAssembly.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2102,18 +2361,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.VideoAssembly.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "durationSeconds": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DurationSeconds",
-            "rid": "ri.VideoAssembly.durationSeconds",
             "status": {
               "type": "active"
             },
@@ -2168,12 +2415,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasNarration": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "HasNarration",
-            "rid": "ri.VideoAssembly.hasNarration",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VideoAssembly.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2186,6 +2433,30 @@
             },
             "displayName": "OutputPath",
             "rid": "ri.VideoAssembly.outputPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.VideoAssembly.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VideoAssembly.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2246,54 +2517,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dougakaVectorAnimationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "dougakaVectorAnimationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dougaka-vector-animation-to-repository-anchor.Storyboard",
+          "objectTypeApiName": "Storyboard",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dougakaVectorAnimationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "dougakaVectorAnimationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dougaka-vector-animation-to-canonical-parent.Storyboard",
+          "objectTypeApiName": "Storyboard",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiDougakaVector",
-    "description": "Ontology for a language- and character-independent vector-animation video workflow that transforms storyboards into deterministic SVG frame sequences and final MP4 output.",
+    "description": "Ontology for a language- and character-independent vector-animation video workflow that transforms storyboards through deterministic scene-graph rendering into publishable video assets.",
     "displayName": "Dougaka Vector Animation Pipeline",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-dougaka-vector-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

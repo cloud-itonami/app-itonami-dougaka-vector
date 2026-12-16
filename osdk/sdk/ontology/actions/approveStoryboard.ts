@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveStoryboard {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,10 +53,22 @@ export namespace approveStoryboard {
       nullable: true;
       type: 'boolean';
     };
-    localeMap: {
-      displayName: 'LocaleMap';
+    locale: {
+      displayName: 'Locale';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     sceneCount: {
@@ -80,9 +98,11 @@ export namespace approveStoryboard {
   };
 
   /**
-   * Mark a storyboard as human-reviewed and approved, enabling downstream scene graph generation.
+   * Marks a storyboard as human-reviewed and approved for downstream rendering.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -95,7 +115,11 @@ export namespace approveStoryboard {
 
     readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly localeMap: ActionParam.PrimitiveType<'string'>;
+    readonly locale: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sceneCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +133,7 @@ export namespace approveStoryboard {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a storyboard as human-reviewed and approved, enabling downstream scene graph generation.
+     * Marks a storyboard as human-reviewed and approved for downstream rendering.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveStoryboard.Params,
@@ -124,19 +148,22 @@ export namespace approveStoryboard {
 }
 
 /**
- * Mark a storyboard as human-reviewed and approved, enabling downstream scene graph generation.
+ * Marks a storyboard as human-reviewed and approved for downstream rendering.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} localeMap
+ * @param {ActionParam.PrimitiveType<"string">} locale
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} sceneCount
  * @param {ActionParam.PrimitiveType<"string">} topic
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -145,7 +172,7 @@ export namespace approveStoryboard {
 export interface approveStoryboard extends ActionDefinition<approveStoryboard.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveStoryboard';
-    description: 'Mark a storyboard as human-reviewed and approved, enabling downstream scene graph generation.';
+    description: 'Marks a storyboard as human-reviewed and approved for downstream rendering.';
     displayName: 'Approve Storyboard';
     modifiedEntities: {
       Storyboard: {

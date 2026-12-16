@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Storyboard } from './Storyboard.js';
 import type { SvgFrame } from './SvgFrame.js';
+import type { AudioCue } from './AudioCue.js';
+import type { ThemeToken } from './ThemeToken.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +20,34 @@ import type {
 
 export namespace SceneGraph {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'frameCount'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'isDeterministic'
-    | 'renderLocale'
-    | 'sourceStoryboardId'
+    | 'ontologyVerificationState'
+    | 'renderSeed'
+    | 'repositoryAnchorId'
+    | 'totalDurationMs'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceStoryboard: $SingleLinkAccessor<Storyboard>;
+    readonly audioCues: AudioCue.ObjectSet;
+    readonly storyboard: $SingleLinkAccessor<Storyboard>;
     readonly svgFrames: SvgFrame.ObjectSet;
+    readonly themeToken: $SingleLinkAccessor<ThemeToken>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +81,33 @@ export namespace SceneGraph {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDeterministic'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDeterministic: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenderLocale'
+     *   display name: 'RenderSeed'
      */
-    readonly renderLocale: $PropType['string'] | undefined;
+    readonly renderSeed: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceStoryboardId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceStoryboardId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalDurationMs'
+     */
+    readonly totalDurationMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +150,7 @@ export interface SceneGraph extends $ObjectTypeDefinition {
     strictProps: SceneGraph.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SceneGraph';
-    description: 'Deterministic scenegraph representation derived from a storyboard, containing pure-function scene definitions for SVG rendering.';
+    description: 'Deterministic scene-graph representation derived from a storyboard, containing all visual elements, transitions, and timing information.';
     displayName: 'Scene Graph';
     icon: {
       type: 'blueprint';
@@ -148,19 +159,27 @@ export interface SceneGraph extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceStoryboard: $ObjectMetadata.Link<Storyboard, false>;
+      audioCues: $ObjectMetadata.Link<AudioCue, true>;
+      storyboard: $ObjectMetadata.Link<Storyboard, false>;
       svgFrames: $ObjectMetadata.Link<SvgFrame, true>;
+      themeToken: $ObjectMetadata.Link<ThemeToken, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +213,33 @@ export interface SceneGraph extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDeterministic'
+       *   display name: 'OntologyVerificationState'
        */
-      isDeterministic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenderLocale'
+       *   display name: 'RenderSeed'
        */
-      renderLocale: $PropertyDef<'string', 'nullable', 'single'>;
+      renderSeed: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceStoryboardId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceStoryboardId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalDurationMs'
+       */
+      totalDurationMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

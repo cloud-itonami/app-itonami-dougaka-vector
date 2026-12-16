@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SvgFrame } from './SvgFrame.js';
+import type { SceneGraph } from './SceneGraph.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,31 @@ import type {
 
 export namespace ThemeToken {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'hexValue'
     | 'isActive'
-    | 'resolvedValue'
-    | 'tokenCategory'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'tokenName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly styledFrames: SvgFrame.ObjectSet;
+    readonly sceneGraphs: SceneGraph.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +75,27 @@ export namespace ThemeToken {
     /**
      *   property status: active
      *
+     *   display name: 'HexValue'
+     */
+    readonly hexValue: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resolvedValue: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokenCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tokenCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +144,8 @@ export interface ThemeToken extends $ObjectTypeDefinition {
     strictProps: ThemeToken.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ThemeToken';
-    description: 'Design token artifact from theme.cljc defining visual identity (colors, typography, spacing) without raw hex values in templates.';
-    displayName: 'Theme Design Token';
+    description: 'Design token defining the visual identity (colors, fonts, spacing) used across all frames, ensuring character-independent theming.';
+    displayName: 'Theme Token';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +153,24 @@ export interface ThemeToken extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      styledFrames: $ObjectMetadata.Link<SvgFrame, true>;
+      sceneGraphs: $ObjectMetadata.Link<SceneGraph, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +204,27 @@ export interface ThemeToken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HexValue'
+       */
+      hexValue: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedValue'
+       *   display name: 'OntologyVerificationState'
        */
-      resolvedValue: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokenCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      tokenCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

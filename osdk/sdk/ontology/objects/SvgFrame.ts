@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SceneGraph } from './SceneGraph.js';
 import type { VideoAssembly } from './VideoAssembly.js';
-import type { ThemeToken } from './ThemeToken.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +18,33 @@ import type {
 
 export namespace SvgFrame {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'frameIndex'
     | 'governanceStatus'
-    | 'heightPx'
-    | 'renderedAt'
+    | 'ontologyVerificationState'
+    | 'quantizationLevel'
+    | 'rasterized'
+    | 'repositoryAnchorId'
     | 'svgContent'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'widthPx';
+    | 'validationDigest';
 
   export interface Links {
-    readonly appliedThemeToken: $SingleLinkAccessor<ThemeToken>;
-    readonly sourceSceneGraph: $SingleLinkAccessor<SceneGraph>;
-    readonly videoAssemblies: VideoAssembly.ObjectSet;
+    readonly sceneGraph: $SingleLinkAccessor<SceneGraph>;
+    readonly videoAssembly: $SingleLinkAccessor<VideoAssembly>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,15 +84,27 @@ export namespace SvgFrame {
     /**
      *   property status: active
      *
-     *   display name: 'HeightPx'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly heightPx: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenderedAt'
+     *   display name: 'QuantizationLevel'
      */
-    readonly renderedAt: $PropType['timestamp'] | undefined;
+    readonly quantizationLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Rasterized'
+     */
+    readonly rasterized: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,12 +123,6 @@ export namespace SvgFrame {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WidthPx'
-     */
-    readonly widthPx: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +153,7 @@ export interface SvgFrame extends $ObjectTypeDefinition {
     strictProps: SvgFrame.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SvgFrame';
-    description: 'Individual SVG frame artifact produced by the scene graph renderer, ready for rasterization to PNG.';
+    description: 'Individual vector frame produced by the deterministic SVG renderer, ready for rasterization to PNG.';
     displayName: 'SVG Frame';
     icon: {
       type: 'blueprint';
@@ -150,20 +162,25 @@ export interface SvgFrame extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appliedThemeToken: $ObjectMetadata.Link<ThemeToken, false>;
-      sourceSceneGraph: $ObjectMetadata.Link<SceneGraph, false>;
-      videoAssemblies: $ObjectMetadata.Link<VideoAssembly, true>;
+      sceneGraph: $ObjectMetadata.Link<SceneGraph, false>;
+      videoAssembly: $ObjectMetadata.Link<VideoAssembly, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +220,27 @@ export interface SvgFrame extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HeightPx'
+       *   display name: 'OntologyVerificationState'
        */
-      heightPx: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenderedAt'
+       *   display name: 'QuantizationLevel'
        */
-      renderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      quantizationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Rasterized'
+       */
+      rasterized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,12 +259,6 @@ export interface SvgFrame extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WidthPx'
-       */
-      widthPx: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.SvgFrame';
     status: 'ACTIVE';

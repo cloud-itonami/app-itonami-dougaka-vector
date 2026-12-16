@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SceneGraph } from './SceneGraph.js';
-import type { AudioCue } from './AudioCue.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +19,34 @@ import type {
 
 export namespace Storyboard {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
-    | 'localeMap'
+    | 'locale'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sceneCount'
     | 'topic'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly audioCues: AudioCue.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly sceneGraphs: SceneGraph.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +86,21 @@ export namespace Storyboard {
     /**
      *   property status: active
      *
-     *   display name: 'LocaleMap'
+     *   display name: 'Locale'
      */
-    readonly localeMap: $PropType['string'] | undefined;
+    readonly locale: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +155,7 @@ export interface Storyboard extends $ObjectTypeDefinition {
     strictProps: Storyboard.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Storyboard';
-    description: 'EDN-structured storyboard artifact produced by LLM generation, containing scene descriptions, copy-ids, and timing cues for the vector animation pipeline.';
+    description: 'LLM-generated EDN storyboard describing the narrative structure, scene sequence, and copy-id references for a vector-animation video.';
     displayName: 'Storyboard';
     icon: {
       type: 'blueprint';
@@ -141,19 +164,26 @@ export interface Storyboard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      audioCues: $ObjectMetadata.Link<AudioCue, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       sceneGraphs: $ObjectMetadata.Link<SceneGraph, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +223,21 @@ export interface Storyboard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocaleMap'
+       *   display name: 'Locale'
        */
-      localeMap: $PropertyDef<'string', 'nullable', 'single'>;
+      locale: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

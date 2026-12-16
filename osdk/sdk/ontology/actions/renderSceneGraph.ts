@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace renderSceneGraph {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,35 +47,35 @@ export namespace renderSceneGraph {
       nullable: false;
       type: 'integer';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isDeterministic: {
-      displayName: 'IsDeterministic';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    renderLocale: {
-      displayName: 'RenderLocale';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    sourceStoryboardId: {
-      displayName: 'SourceStoryboardId';
+    renderSeed: {
+      displayName: 'RenderSeed';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    totalDurationMs: {
+      displayName: 'TotalDurationMs';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +92,11 @@ export namespace renderSceneGraph {
   };
 
   /**
-   * Compute a deterministic scene graph from an approved storyboard using the specified render locale.
+   * Compiles an approved storyboard into a deterministic scene graph with frame timing and transitions.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +107,15 @@ export namespace renderSceneGraph {
 
     readonly frameCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeterministic?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly renderLocale: ActionParam.PrimitiveType<'string'>;
+    readonly renderSeed: ActionParam.PrimitiveType<'integer'>;
 
-    readonly sourceStoryboardId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalDurationMs: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace renderSceneGraph {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compute a deterministic scene graph from an approved storyboard using the specified render locale.
+     * Compiles an approved storyboard into a deterministic scene graph with frame timing and transitions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: renderSceneGraph.Params,
@@ -132,29 +140,30 @@ export namespace renderSceneGraph {
 }
 
 /**
- * Compute a deterministic scene graph from an approved storyboard using the specified render locale.
+ * Compiles an approved storyboard into a deterministic scene graph with frame timing and transitions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"integer">} frameCount
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeterministic]
- * @param {ActionParam.PrimitiveType<"string">} renderLocale
- * @param {ActionParam.PrimitiveType<"string">} sourceStoryboardId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} renderSeed
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} totalDurationMs
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface renderSceneGraph extends ActionDefinition<renderSceneGraph.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'renderSceneGraph';
-    description: 'Compute a deterministic scene graph from an approved storyboard using the specified render locale.';
+    description: 'Compiles an approved storyboard into a deterministic scene graph with frame timing and transitions.';
     displayName: 'Render Scene Graph';
     modifiedEntities: {
       SceneGraph: {

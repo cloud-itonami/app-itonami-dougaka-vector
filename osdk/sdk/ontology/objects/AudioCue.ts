@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Storyboard } from './Storyboard.js';
+import type { SceneGraph } from './SceneGraph.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,7 +17,7 @@ import type {
 
 export namespace AudioCue {
   export type PropertyKeys =
-    | 'assetRef'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cueType'
     | 'durationMs'
@@ -25,22 +25,24 @@ export namespace AudioCue {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'sourceSystem'
-    | 'startFrameIndex'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'source'
+    | 'startMs'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceStoryboard: $SingleLinkAccessor<Storyboard>;
+    readonly sceneGraph: $SingleLinkAccessor<SceneGraph>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetRef: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +88,27 @@ export namespace AudioCue {
     /**
      *   property status: active
      *
-     *   display name: 'SourceSystem'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceSystem: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartFrameIndex'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startFrameIndex: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Source'
+     */
+    readonly source: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartMs'
+     */
+    readonly startMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface AudioCue extends $ObjectTypeDefinition {
     strictProps: AudioCue.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AudioCue';
-    description: 'Audio cue artifact containing SFX or BGM references derived from storyboard timing, used for audio mixing during assembly.';
+    description: "Audio event cue (SFX or BGM) linked to a specific point in the timeline, generated from the storyboard's cue specifications.";
     displayName: 'Audio Cue';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface AudioCue extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceStoryboard: $ObjectMetadata.Link<Storyboard, false>;
+      sceneGraph: $ObjectMetadata.Link<SceneGraph, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface AudioCue extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssetRef'
+       *   display name: 'CanonicalTargetId'
        */
-      assetRef: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +223,27 @@ export interface AudioCue extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceSystem'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceSystem: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartFrameIndex'
+       *   display name: 'RepositoryAnchorId'
        */
-      startFrameIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Source'
+       */
+      source: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartMs'
+       */
+      startMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,7 +11,16 @@ export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
-export { AudioCue, SceneGraph, Storyboard, SvgFrame, ThemeToken, VideoAssembly } from './ontology/objects.js';
+export {
+  AudioCue,
+  RepositoryAnchor,
+  SekaiShushuDomain,
+  SceneGraph,
+  Storyboard,
+  SvgFrame,
+  ThemeToken,
+  VideoAssembly,
+} from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
 export * as $Queries from './ontology/queries.js';

@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-dougaka-vector")
   (:iri-base "https://itonami.cloud/ns/dougaka-vector-animation#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :dougaka-vector-animation/Storyboard
     (:extends [:kotoba/Resource])
-    (:implements [:dougaka-vector-animation/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :dougaka-vector-animation/entityId)
-    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/topic :dougaka-vector-animation/localeMap :dougaka-vector-animation/sceneCount :dougaka-vector-animation/isApproved])
-    (:invariant "A storyboard must have at least one scene and a valid localeMap before approval; once approved, its sceneCount and localeMap are immutable.")
-    (:meaning "Creative upstream artifact"))
+    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/topic :dougaka-vector-animation/locale :dougaka-vector-animation/sceneCount :dougaka-vector-animation/isApproved])
+    (:invariant "A storyboard must have isApproved=true before any SceneGraph can be rendered from it.")
+    (:meaning "governance"))
 
   (class :dougaka-vector-animation/SceneGraph
     (:extends [:kotoba/Resource])
-    (:implements [:dougaka-vector-animation/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :dougaka-vector-animation/entityId)
-    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/sourceStoryboardId :dougaka-vector-animation/renderLocale :dougaka-vector-animation/frameCount :dougaka-vector-animation/isDeterministic :dougaka-vector-animation/generatedAt])
-    (:invariant "A scene graph is deterministic if and only if its source storyboard is approved and its renderLocale is set; non-deterministic scene graphs")
-    (:meaning "Pure-function intermediate representation"))
+    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/renderSeed :dougaka-vector-animation/totalDurationMs :dougaka-vector-animation/frameCount])
+    (:invariant "Given the same storyboard, locale, and renderSeed, all SvgFrame outputs must be byte-identical.")
+    (:meaning "pipeline"))
 
   (class :dougaka-vector-animation/SvgFrame
     (:extends [:kotoba/Resource])
-    (:implements [:dougaka-vector-animation/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :dougaka-vector-animation/entityId)
-    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/frameIndex :dougaka-vector-animation/svgContent :dougaka-vector-animation/widthPx :dougaka-vector-animation/heightPx :dougaka-vector-animation/renderedAt])
-    (:invariant "SVG frames within a scene graph must form a contiguous sequence from index 0 to frameCount-1 with no gaps; each frame must have positive wid")
-    (:meaning "Ordered visual output unit"))
-
-  (class :dougaka-vector-animation/VideoAssembly
-    (:extends [:kotoba/Resource])
-    (:implements [:dougaka-vector-animation/DomainGovernedArtifact])
-    (:primary-key :dougaka-vector-animation/entityId)
-    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/outputPath :dougaka-vector-animation/durationSeconds :dougaka-vector-animation/resolutionWidth :dougaka-vector-animation/resolutionHeight :dougaka-vector-animation/hasNarration :dougaka-vector-animation/assembledAt])
-    (:invariant "Each audio cue's startFrameIndex must be within the bounds of the parent storyboard's sceneCount, and durationMs must be positive.")
-    (:meaning "Temporal audio-visual synchronization"))
+    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/frameIndex :dougaka-vector-animation/svgContent :dougaka-vector-animation/rasterized :dougaka-vector-animation/quantizationLevel])
+    (:invariant "All text content in SvgFrame must reference copy-id, never embed literal locale strings.")
+    (:meaning "i18n"))
 
   (class :dougaka-vector-animation/AudioCue
     (:extends [:kotoba/Resource])
-    (:implements [:dougaka-vector-animation/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :dougaka-vector-animation/entityId)
-    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/cueType :dougaka-vector-animation/sourceSystem :dougaka-vector-animation/assetRef :dougaka-vector-animation/startFrameIndex :dougaka-vector-animation/durationMs])
-    (:invariant "No raw hex values may appear in template references; all visual identity must resolve through ThemeToken entries, and at most one token per")
-    (:meaning "Design system governance"))
+    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/cueType :dougaka-vector-animation/startMs :dougaka-vector-animation/durationMs :dougaka-vector-animation/source])
+    (:invariant "No raw hex color values may appear in SceneGraph or SvgFrame content; all colors must resolve through ThemeToken.")
+    (:meaning "design"))
+
+  (class :dougaka-vector-animation/VideoAssembly
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :dougaka-vector-animation/entityId)
+    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/outputPath :dougaka-vector-animation/resolutionWidth :dougaka-vector-animation/resolutionHeight :dougaka-vector-animation/bitrateKbps :dougaka-vector-animation/publishedAt])
+    (:invariant "Every AudioCue startMs must fall within the SceneGraph totalDurationMs range.")
+    (:meaning "timing"))
 
   (class :dougaka-vector-animation/ThemeToken
     (:extends [:kotoba/Resource])
-    (:implements [:dougaka-vector-animation/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :dougaka-vector-animation/entityId)
-    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/tokenName :dougaka-vector-animation/tokenCategory :dougaka-vector-animation/resolvedValue :dougaka-vector-animation/isActive])
+    (:required [:dougaka-vector-animation/entityId :dougaka-vector-animation/tokenName :dougaka-vector-animation/hexValue :dougaka-vector-animation/isActive])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Design token artifact from theme.cljc defining visual identity (colors, typography, spacing) without raw hex values in templates."))
+    (:meaning "Design token defining the visual identity (colors, fonts, spacing) used across all frames, ensuring character-independent theming."))
 
-  (relation :dougaka-vector-animation/storyboardContainsScene
+  (relation :dougaka-vector-animation/storyboardContainsSceneGraph
     (:from :dougaka-vector-animation/Storyboard)
     (:to :dougaka-vector-animation/SceneGraph)
     (:foreign-key :dougaka-vector-animation/entityId))
 
-  (relation :dougaka-vector-animation/sceneGraphRendersFrame
+  (relation :dougaka-vector-animation/sceneGraphContainsSvgFrame
     (:from :dougaka-vector-animation/SceneGraph)
     (:to :dougaka-vector-animation/SvgFrame)
     (:foreign-key :dougaka-vector-animation/entityId))
 
-  (relation :dougaka-vector-animation/frameFeedsAssembly
-    (:from :dougaka-vector-animation/SvgFrame)
-    (:to :dougaka-vector-animation/VideoAssembly)
-    (:foreign-key :dougaka-vector-animation/entityId))
-
-  (relation :dougaka-vector-animation/storyboardDefinesAudioCue
-    (:from :dougaka-vector-animation/Storyboard)
+  (relation :dougaka-vector-animation/sceneGraphContainsAudioCue
+    (:from :dougaka-vector-animation/SceneGraph)
     (:to :dougaka-vector-animation/AudioCue)
     (:foreign-key :dougaka-vector-animation/entityId))
 
-  (relation :dougaka-vector-animation/themeTokenStylesFrame
-    (:from :dougaka-vector-animation/ThemeToken)
+  (relation :dougaka-vector-animation/videoAssemblyContainsSvgFrame
+    (:from :dougaka-vector-animation/VideoAssembly)
     (:to :dougaka-vector-animation/SvgFrame)
     (:foreign-key :dougaka-vector-animation/entityId))
+
+  (relation :dougaka-vector-animation/themeTokenAppliedToSceneGraph
+    (:from :dougaka-vector-animation/ThemeToken)
+    (:to :dougaka-vector-animation/SceneGraph)
+    (:foreign-key :dougaka-vector-animation/entityId))
+
+  (cross-relation :dougaka-vector-animation/dougakaVectorAnimationToRepositoryAnchor
+    (:from :dougaka-vector-animation/Storyboard)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :dougaka-vector-animation/repositoryAnchorId))
+
+  (cross-relation :dougaka-vector-animation/dougakaVectorAnimationToCanonicalParent
+    (:from :dougaka-vector-animation/Storyboard)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :dougaka-vector-animation/canonicalTargetId))
 
   (action :dougaka-vector-animation/generate-storyboard
     (:target :dougaka-vector-animation/Storyboard)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Invoke the LLM (murakumo text) to produce a new storyboard EDN artifact from a given topic and locale configuration."))
+    (:meaning "Invokes the LLM (murakumo text) to produce a storyboard EDN from a given topic and locale."))
 
   (action :dougaka-vector-animation/approve-storyboard
     (:target :dougaka-vector-animation/Storyboard)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a storyboard as human-reviewed and approved, enabling downstream scene graph generation."))
+    (:meaning "Marks a storyboard as human-reviewed and approved for downstream rendering."))
 
   (action :dougaka-vector-animation/render-scene-graph
     (:target :dougaka-vector-animation/SceneGraph)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Compute a deterministic scene graph from an approved storyboard using the specified render locale."))
+    (:meaning "Compiles an approved storyboard into a deterministic scene graph with frame timing and transitions."))
 
   (action :dougaka-vector-animation/rasterize-svg-frames
     (:target :dougaka-vector-animation/SvgFrame)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Convert SVG frame content to PNG raster images using resvg for downstream video assembly."))
+    (:meaning "Converts SVG frame content to PNG using resvg with configurable color quantization."))
 
   (action :dougaka-vector-animation/assemble-video
     (:target :dougaka-vector-animation/VideoAssembly)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Invoke the ffmpeg assembler (ai-gftd-dougaka) to mux PNG frames and audio cues into a final MP4 artifact."))
+    (:meaning "Combines rasterized frames and audio cues into a final MP4 via ffmpeg assembly."))
 
   (action :dougaka-vector-animation/publish-video
     (:target :dougaka-vector-animation/VideoAssembly)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publish the assembled video artifact to the target distribution channel (e.g. YouTube via youtube.cljk)."))
+    (:meaning "Publishes the assembled video to the target distribution channel (e.g. YouTube)."))
 
 )
